@@ -30,18 +30,6 @@ The typical command for running the pipeline locally is as follows:
 
 This will launch the pipeline with the `docker` and the `full_pipeline` configuration profiles, which automatically spawns docker containers when necessary and runs all the possible diffusion MRI processing steps respectively.
 
-<Aside type="caution">
-   If you're trying to run the pipeline running on an HPC cluster and you haven't downloaded and installed the containers to run the pipeline offline, we suggest doing so here before running the pipeline [as detailed here](/sf-tractomics/user_guides/offline).
-
-   Once you have pre-installed the containers, do not forget to specify the following environment variables so that nextflow can appropriately find the installed containers/images.
-   ```bash
-   export APPTAINER_CACHEDIR=/scratch/${USER}/sf-tractomics-containers
-   export NXF_APPTAINER_CACHEDIR=/scratch/${USER}/sf-tractomics-containers/cache
-   export SINGULARITY_CACHEDIR=${APPTAINER_CACHEDIR}
-   export NXF_SINGULARITY_CACHEDIR=${NXF_APPTAINER_CACHEDIR}
-   ```
-</Aside>
-
 <Steps>
   1. **`--input`**: the path to your BIDS directory
 
@@ -295,6 +283,22 @@ nextflow run scilus/sf-tractomics -r <release_version> \
 
 <Aside type="caution">
    Note that we discourage the use of the `-c` argument **to specify parameters for the pipeline**. Although possible to parametrize the pipeline this way, it can lead to unexpected errors. We suggest using the `-params-file` above when possible. See the [nf-core website documentation](https://nf-co.re/usage/configuration) for more information.
+</Aside>
+
+## **Running on HPC**
+
+
+
+<Aside type="caution">
+   If you're trying to run the pipeline running on an HPC cluster and you haven't downloaded and installed the containers to run the pipeline offline, we suggest doing so here before running the pipeline [as detailed here](/sf-tractomics/user_guides/offline).
+
+   Once you have pre-installed the containers, do not forget to specify the following environment variables so that nextflow can appropriately find the installed containers/images.
+   ```bash
+   export APPTAINER_CACHEDIR=/scratch/${USER}/sf-tractomics-containers
+   export NXF_APPTAINER_CACHEDIR=/scratch/${USER}/sf-tractomics-containers/cache
+   export SINGULARITY_CACHEDIR=${APPTAINER_CACHEDIR}
+   export NXF_SINGULARITY_CACHEDIR=${NXF_APPTAINER_CACHEDIR}
+   ```
 </Aside>
 
 <TroubleshootingSection />
